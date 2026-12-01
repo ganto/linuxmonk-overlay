@@ -51,7 +51,7 @@ QA_PREBUILT="opt/orca/*"
 src_prepare() {
 	default
 	mv opt/Orca opt/orca || die
-	sed -e 's|^Exec=/opt/Orca/orca-ide %U$|Exec=orca-ide %U|' \
+	sed -e 's|^Exec=/opt/Orca/orca-ide %U$|Exec=orca-ide open|' \
 		-e 's|^\(MimeType=.*\)x-scheme-handler/orca;x-scheme-handler/orca;$|\1x-scheme-handler/orca;|' \
 		-i usr/share/applications/orca-ide.desktop || die
 	unpack usr/share/doc/orca-ide/changelog.gz
