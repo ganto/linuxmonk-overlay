@@ -106,7 +106,7 @@ including absolute paths, environment expansion, bare names and providers.
 +        }
 +        let mut entries = HashMap::new();
 +        entries.insert("argv0_fixture".to_string(), entry);
-+        ProxyCredentialCaptureBackend::new(&entries, "sess-argv0".into(), Default::default())
++        ProxyCredentialCaptureBackend::new(&entries, "sess-argv0".into(), Default::default(), false)
 +    }
 +
 +    #[cfg(unix)]
