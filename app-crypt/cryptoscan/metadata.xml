@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "http://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>reto.gantenbein@linuxmonk.ch</email>
+		<name>Reto Gantenbein</name>
+	</maintainer>
+	<upstream>
+		<remote-id type="github">csnp/cryptoscan</remote-id>
+	</upstream>
+	<longdescription lang="en">
+		CryptoScan finds cryptographic algorithms, keys and certificates in
+		source code, configuration and dependency files and classifies them
+		by their quantum risk. Part of the QRAMM toolkit by CSNP.
+	</longdescription>
+</pkgmetadata>
