@@ -18,15 +18,6 @@ RESTRICT="splitdebug strip"
 
 QA_PREBUILT="opt/t3code/*"
 
-src_prepare() {
-	default
-	# Only glibc is supported here
-	rm -r \
-		node_modules/@ff-labs/fff-bin-linux-x64-musl \
-		node_modules/@koromix/koffi-linux-x64/musl_x64 \
-		node_modules/@yuuang/ffi-rs-linux-x64-musl || die
-}
-
 src_install() {
 	dodir /opt/t3code
 	cp -a --no-preserve=ownership . "${ED}/opt/t3code/" || die
