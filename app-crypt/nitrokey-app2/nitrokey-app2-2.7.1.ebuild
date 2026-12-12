@@ -25,18 +25,11 @@ RDEPEND="
 	app-crypt/nitrokey-udev-rules
 	$(python_gen_cond_dep '
 		=dev-python/fido2-2*[${PYTHON_USEDEP}]
-		>=dev-python/nitrokey-0.5.0[pcsc?,${PYTHON_USEDEP}]
-		<dev-python/nitrokey-0.6[${PYTHON_USEDEP}]
+		~dev-python/nitrokey-0.5.0_rc2[pcsc?,${PYTHON_USEDEP}]
 		>=dev-python/pyside-6.6.0:6[core,gui,svg,uitools,widgets,${PYTHON_USEDEP}]
 		>=dev-python/usb-monitor-1.21[${PYTHON_USEDEP}]
 	')
 "
-
-src_prepare() {
-	# upstream pins a release candidate, main has moved on to 0.5.0 final
-	sed -i 's/^nitrokey = "=0.5.0-rc.2"/nitrokey = ">=0.5.0,<0.6"/' pyproject.toml || die
-	distutils-r1_src_prepare
-}
 
 src_install() {
 	distutils-r1_src_install
