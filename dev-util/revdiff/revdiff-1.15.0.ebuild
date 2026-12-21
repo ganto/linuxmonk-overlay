@@ -15,12 +15,12 @@ KEYWORDS="~amd64"
 IUSE="+plugins"
 RESTRICT="mirror strip"
 
-PATCHES=( "${FILESDIR}/skip-git-vcs-detection-test.patch" )
+PATCHES=( "${FILESDIR}/${P}-skip-git-vcs-detection-test.patch" )
 
 BDEPEND=">=dev-lang/go-1.26:="
 
 src_compile() {
-	go build -v -o "${PN}" -ldflags="-s -w -X main.revision=v${PV}" ./app || die "compile failed"
+	go build -v -o "${PN}" -ldflags="-s -w -X main.revision=v${PV}" ./app/revdiff || die "compile failed"
 }
 
 src_test() {
