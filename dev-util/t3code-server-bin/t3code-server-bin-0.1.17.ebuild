@@ -3,7 +3,7 @@
 
 EAPI=8
 
-inherit systemd
+inherit optfeature systemd
 
 DESCRIPTION="Server for the T3 Code coding agent GUI"
 HOMEPAGE="https://t3.codes"
@@ -14,9 +14,21 @@ S="${WORKDIR}/t3-${PV}-linux-x64"
 LICENSE="MIT GPL-3 gcc-runtime-library-exception-3.1"
 SLOT="0"
 KEYWORDS="-* ~amd64"
+REQUIRED_USE="elibc_glibc"
 RESTRICT="splitdebug strip"
 
+RDEPEND=">=sys-libs/glibc-2.34"
+
 QA_PREBUILT="opt/t3code/*"
+
+src_prepare() {
+	default
+
+	# The server uses glibc, so its native addon loaders never select these.
+	rm -r \
+		node_modules/@koromix/koffi-linux-x64/musl_x64 \
+		node_modules/@yuuang/ffi-rs-linux-x64-musl || die
+}
 
 src_install() {
 	dodir /opt/t3code
@@ -33,4 +45,5 @@ pkg_postinst() {
 	elog "A running server keeps the old version until it is restarted."
 	elog "Run 'systemctl --user restart t3code' as the service user to load the new one."
 
+	optfeature "Vulkan acceleration for local transcription" media-libs/vulkan-loader
 }
