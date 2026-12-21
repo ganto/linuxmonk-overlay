@@ -20,7 +20,8 @@ LICENSE+=" Apache-1.1 BlueOak-1.0.0"
 SLOT="0"
 KEYWORDS="-* ~amd64"
 IUSE="suid"
-RESTRICT="splitdebug"
+REQUIRED_USE="elibc_glibc"
+RESTRICT="splitdebug strip"
 
 RDEPEND="
 	app-accessibility/at-spi2-core:2
@@ -33,7 +34,8 @@ RDEPEND="
 	media-libs/mesa[opengl]
 	net-print/cups
 	sys-apps/dbus
-	virtual/udev
+	>=sys-libs/glibc-2.39
+	virtual/libudev:0/1
 	x11-libs/cairo
 	x11-libs/gtk+:3
 	x11-libs/libX11
@@ -60,6 +62,13 @@ src_prepare() {
 	# The installed package is neither an AppImage nor a deb, so updates are unavailable.
 	rm opt/t3code/resources/{package-type,app-update.yml} || die
 	rm opt/t3code/resources/apparmor-profile || die
+
+	# The amd64 desktop binary uses glibc, so these native addons cannot be loaded.
+	local modules=opt/t3code/resources/app.asar.unpacked/node_modules
+	rm -r \
+		"${modules}/@koromix/koffi-linux-x64/musl_x64" \
+		"${modules}/@yuuang/ffi-rs-linux-x64-musl" \
+		"${modules}/node-pty/prebuilds/linux-arm64" || die
 }
 
 src_install() {
