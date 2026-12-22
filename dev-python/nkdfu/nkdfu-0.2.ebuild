@@ -14,6 +14,11 @@ LICENSE="GPL-2"
 SLOT="0"
 KEYWORDS="~amd64"
 
+PATCHES=(
+	# flit_core 4 dropped the legacy [tool.flit.metadata] table
+	"${FILESDIR}"/${P}-flit-project-table.patch
+)
+
 RDEPEND="
 	dev-python/fire[${PYTHON_USEDEP}]
 	dev-python/intelhex[${PYTHON_USEDEP}]

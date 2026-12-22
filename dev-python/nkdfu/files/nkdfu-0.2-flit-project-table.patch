@@ -1,0 +1,41 @@
+--- a/pyproject.toml
++++ b/pyproject.toml
+@@ -2,21 +2,19 @@
+ requires = ["flit_core"]
+ build-backend = "flit_core.buildapi"
+ 
+-[tool.flit.metadata]
+-module = "nkdfu"
+-dist-name = "nkdfu"
+-author = "Nitrokey"
+-author-email = "pypi@nitrokey.com"
+-home-page = "https://github.com/Nitrokey/nkdfu"
++[project]
++name = "nkdfu"
++dynamic = ["version", "description"]
++authors = [{name = "Nitrokey", email = "pypi@nitrokey.com"}]
++readme = "README.md"
+ requires-python = ">=3.6"
+-description-file = "README.md"
+-requires = [
++dependencies = [
+   "fire",
+   "tqdm",
+   "intelhex >= 2.3.0",
+   "libusb1 >= 1.9.3",
+ ]
+-classifiers=[
++classifiers = [
+     "License :: OSI Approved :: GNU General Public License v2 (GPLv2)",
+     "Intended Audience :: Developers",
+     "Intended Audience :: End Users/Desktop",
+@@ -25,5 +23,8 @@
+     "Programming Language :: Python :: 3.7",
+ ]
+ 
+-[tool.flit.scripts]
++[project.urls]
++Homepage = "https://github.com/Nitrokey/nkdfu"
++
++[project.scripts]
+ nkdfu = "nkdfu.dfu_flash:cli"
