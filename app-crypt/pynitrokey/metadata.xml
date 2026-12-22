@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+
+<pkgmetadata>
+	<maintainer type="person">
+		<email>reto.gantenbein@linuxmonk.ch</email>
+		<name>Reto Gantenbein</name>
+	</maintainer>
+
+	<stabilize-allarches/>
+
+	<use>
+		<flag name="pcsc">Support CCID/smartcard communication via <pkg>dev-python/pyscard</pkg></flag>
+	</use>
+
+	<upstream>
+		<bugs-to>https://github.com/Nitrokey/pynitrokey/issues</bugs-to>
+		<remote-id type="github">Nitrokey/pynitrokey</remote-id>
+		<remote-id type="pypi">pynitrokey</remote-id>
+	</upstream>
+</pkgmetadata>
