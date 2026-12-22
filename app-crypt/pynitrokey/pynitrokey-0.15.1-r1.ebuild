@@ -5,7 +5,7 @@ EAPI=8
 
 DISTUTILS_USE_PEP517=poetry
 PYTHON_COMPAT=( python3_{13..14} )
-inherit distutils-r1 pypi
+inherit distutils-r1 linux-info pypi
 
 DESCRIPTION="Command line tool to manage Nitrokey devices (nitropy)"
 HOMEPAGE="https://github.com/Nitrokey/pynitrokey https://pypi.org/project/pynitrokey/"
@@ -46,3 +46,5 @@ RDEPEND="
 
 # sdist ships no tests
 RESTRICT="test"
+
+CONFIG_CHECK="~HIDRAW ~USB_ACM"
