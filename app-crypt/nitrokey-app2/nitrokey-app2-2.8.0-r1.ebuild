@@ -7,7 +7,7 @@ DISTUTILS_SINGLE_IMPL=1
 DISTUTILS_USE_PEP517=poetry
 PYTHON_COMPAT=( python3_{13..14} )
 
-inherit desktop distutils-r1 xdg
+inherit desktop distutils-r1 linux-info xdg
 
 DESCRIPTION="Graphical application to manage and use Nitrokey 3 devices"
 HOMEPAGE="
@@ -33,6 +33,8 @@ RDEPEND="
 		>=dev-python/usb-monitor-1.21[${PYTHON_USEDEP}]
 	')
 "
+
+CONFIG_CHECK="~HIDRAW ~USB_ACM"
 
 src_install() {
 	distutils-r1_src_install
