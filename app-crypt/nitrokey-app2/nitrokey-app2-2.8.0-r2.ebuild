@@ -36,6 +36,11 @@ RDEPEND="
 
 CONFIG_CHECK="~HIDRAW ~USB_ACM"
 
+pkg_setup() {
+	python-single-r1_pkg_setup
+	linux-info_pkg_setup
+}
+
 src_install() {
 	distutils-r1_src_install
 
