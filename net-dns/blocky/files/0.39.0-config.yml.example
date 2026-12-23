@@ -61,6 +61,11 @@ customDNS:
   #  example.com: printer.lan
   #mapping:
   #  printer.lan: 192.168.178.3,2001:0db8:85a3:08d3:1319:8a2e:0370:7344
+  # optional: mappings for particular clients, keyed by client name (wildcards allowed), IP or CIDR (several separated by commas).
+  # Only the client's most specific entry applies (name, then IP, then name with wildcards, then longest CIDR); for each name it is checked before mapping, and the most specific name wins
+  #clientMapping:
+  #  192.168.178.0/24:
+  #    www.example.com: 192.168.178.10
 
 # optional: definition, which DNS resolver(s) should be used for queries to the domain (with all sub-domains).
 # Multiple resolvers must be separated by a comma
@@ -200,6 +205,8 @@ blocking:
 caching:
   # duration how long a response must be cached (min value).
   # If <=0, use response's TTL, if >0 use this value, if TTL is smaller
+  # Not used for a response whose answer or authority section has DNSSEC signatures (RRSIG records):
+  # such a response is cached for no longer than the smallest TTL of the records of these two sections
   # Default: 0
   minTime: -1
   # duration how long a response must be cached (max value).
@@ -225,6 +232,7 @@ caching:
   # Default (0): unlimited
   prefetchMaxItemsCount: 0
   # Time how long negative results (NXDOMAIN response or empty result) are cached. A value of -1 will disable caching for negative results.
+  # The limit that minTime describes for a response with DNSSEC signatures applies to a negative result too.
   # Default: 30m
   cacheTimeNegative: -1
 
@@ -521,6 +529,14 @@ ecs:
   useAsClient: true
   # optional: if the request contains a ecs option it will be forwarded to the upstream resolver
   forward: true
+
+# optional: EDNS options that are passed on between clients and upstreams, by option code.
+# Default: empty. An option goes no further than the next host unless its RFC sends it on or it is named here.
+edns:
+  # codes of options that have no RFC, for example a device identifier that a router adds for the upstream.
+  # A query that carries one of them is neither answered from the cache nor kept in it.
+  forwardOptions:
+    - 20292
 
 # optional: DNSSEC validation configuration
 # DNSSEC (Domain Name System Security Extensions) provides cryptographic authentication
