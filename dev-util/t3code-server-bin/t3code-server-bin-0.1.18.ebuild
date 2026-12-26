@@ -3,20 +3,30 @@
 
 EAPI=8
 
-inherit systemd
+inherit optfeature systemd
 
 DESCRIPTION="Server for the T3 Code coding agent GUI"
 HOMEPAGE="https://t3.codes"
 SRC_URI="https://github.com/pingdotgg/t3code/releases/download/v${PV}/t3-${PV}-linux-x64.tar.gz"
-S="${WORKDIR}/t3-${PV}-linux-x64"
+S="${WORKDIR}/t3-linux-x64"
 
 # libatomic is bundled in lib/
 LICENSE="MIT GPL-3 gcc-runtime-library-exception-3.1"
 SLOT="0"
 KEYWORDS="-* ~amd64"
+REQUIRED_USE="elibc_glibc"
 RESTRICT="splitdebug strip"
 
+RDEPEND=">=sys-libs/glibc-2.34"
+
 QA_PREBUILT="opt/t3code/*"
+
+src_prepare() {
+	default
+
+	# The server uses glibc, so Koffi never selects its musl addon.
+	rm -r node_modules/@koromix/koffi-linux-x64/musl_x64 || die
+}
 
 src_install() {
 	dodir /opt/t3code
@@ -33,4 +43,5 @@ pkg_postinst() {
 	elog "A running server keeps the old version until it is restarted."
 	elog "Run 'systemctl --user restart t3code' as the service user to load the new one."
 
+	optfeature "Vulkan acceleration for local transcription" media-libs/vulkan-loader
 }
